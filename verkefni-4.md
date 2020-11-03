@@ -79,6 +79,7 @@ void loop() {
 }
 
 2)
+tók video af þessu en náði bara ekki að setja það in.
 
 3)
 
