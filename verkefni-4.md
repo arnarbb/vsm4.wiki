@@ -1,5 +1,5 @@
 
-### það var algört að vessen að teingja rassbery pi við tövluna!
+### það var algört vessen að teingja rassbery pi við tövluna!
 
 1)
 
