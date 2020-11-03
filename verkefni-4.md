@@ -84,7 +84,7 @@ void loop() {
 
 4)
 
-### code:
+### code(það er allt stórt því það á að vera commentað):
 """
 `analog_output.py`
 ===============================================================================
