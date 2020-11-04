@@ -81,6 +81,120 @@ void loop() {
 2)
 tók video af þessu en náði bara ekki að setja það in.
 
+arduino koðin:
+void setup() {
+ 
+  // set led pin as a digital output
+  pinMode(LED_PIN, OUTPUT);
+ 
+  // start the serial connection
+  Serial.begin(115200);
+ 
+  // wait for serial monitor to open
+  while(! Serial);
+ 
+  // connect to io.adafruit.com
+  Serial.print("Connecting to Adafruit IO");
+  io.connect();
+ 
+  // set up a message handler for the 'digital' feed.
+  // the handleMessage function (defined below)
+  // will be called whenever a message is
+  // received from adafruit io.
+  digital->onMessage(handleMessage);
+ 
+  // wait for a connection
+  while(io.status() < AIO_CONNECTED) {
+    Serial.print(".");
+    delay(500);
+  }
+ 
+  // we are connected
+  Serial.println();
+  Serial.println(io.statusText());
+ 
+  digital->get();
+}
+
+void loop() {
+  // io.run(); is required for all sketches.
+  // it should always be present at the top of your loop
+  // function. it keeps the client connected to
+  // io.adafruit.com, and processes any incoming data.
+  io.run();
+}
+
+void handleMessage(AdafruitIO_Data *data) {
+ 
+  Serial.print("received <- ");
+ 
+  if(data->toPinLevel() == HIGH)
+    Serial.println("HIGH");
+  else
+    Serial.println("LOW");
+ 
+  // write the current state to the led
+  digitalWrite(LED_PIN, data->toPinLevel());
+ 
+}
+
+
+
+python codin fyrir rasbery pi:
+"""
+'digital_out.py'
+===================================
+Example of turning on and off a LED
+from the Adafruit IO Python Client
+ 
+Author(s): Brent Rubell, Todd Treece
+"""
+# Import standard python modules
+import time
+ 
+# import Adafruit Blinka
+import digitalio
+import board
+ 
+# import Adafruit IO REST client.
+from Adafruit_IO import Client, Feed, RequestError
+ 
+# Set to your Adafruit IO key.
+# Remember, your key is a secret,
+# so make sure not to publish it when you publish this code!
+ADAFRUIT_IO_KEY = 'YOUR_AIO_KEY'
+ 
+# Set to your Adafruit IO username.
+# (go to https://accounts.adafruit.com to find your username)
+ADAFRUIT_IO_USERNAME = 'YOUR_AIO_USERNAME'
+ 
+# Create an instance of the REST client.
+aio = Client(ADAFRUIT_IO_USERNAME, ADAFRUIT_IO_KEY)
+ 
+try: # if we have a 'digital' feed
+    digital = aio.feeds('digital')
+except RequestError: # create a digital feed
+    feed = Feed(name="digital")
+    digital = aio.create_feed(feed)
+ 
+# led set up
+led = digitalio.DigitalInOut(board.D5)
+led.direction = digitalio.Direction.OUTPUT
+ 
+ 
+while True:
+    data = aio.receive(digital.key)
+    if int(data.value) == 1:
+        print('received <- ON\n')
+    elif int(data.value) == 0:
+        print('received <- OFF\n')
+ 
+    # set the LED to the feed value
+    led.value = int(data.value)
+    # timeout so we dont flood adafruit-io with requests
+    time.sleep(0.5)
+
+
 3)
 
 4)
