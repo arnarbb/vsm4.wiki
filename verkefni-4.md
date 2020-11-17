@@ -44,23 +44,23 @@ while True:
 2)
 video:
 
-rassberypi koðin:
+`rassberypi koðin:`
 
-import time
-import RPI.GPIO as GPIO
-from Adafruit_IO import *
+`import time`
+`import RPI.GPIO as GPIO`
+`from Adafruit_IO import *`
 
-GPIO.setmode(GPIO:BOARD)
-GPIO.setwarning(GPIO:BOARD)
-GPIO.setup(5 ,GPIO.OUT)
-while True:
-    print((data.value)
-    if data.value == 'ON':
-        GPIO.output(5, GPIO.HIGH)
-    elif data.value == 'OFF':
-        GPIO.output(5, GPIO.LOW)
+`GPIO.setmode(GPIO:BOARD)`
+`GPIO.setwarning(GPIO:BOARD)`
+`GPIO.setup(5 ,GPIO.OUT)`
+`while True:`
+    `print((data.value)`
+    `if data.value == 'ON':`
+        `GPIO.output(5, GPIO.HIGH)`
+    `elif data.value == 'OFF':`
+        `GPIO.output(5, GPIO.LOW)`
         
-    time.sleep(1)
+    `time.sleep(1)`
 
 3)
 
