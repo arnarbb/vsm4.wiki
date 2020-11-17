@@ -63,6 +63,8 @@ video:
     `time.sleep(1)`
 
 3)
+
+eg var buin að teingja þannig að þetta sendir mér gmail alltaf þegar það bretist(senti mér svona 1000 gmail =-))
 video:
 
 koðin:
