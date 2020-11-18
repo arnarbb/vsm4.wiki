@@ -19,7 +19,7 @@ import RPi.GPIO as GPIO
 GPIO.setmode(GPIO.BOARD)
 GPIO.setup(10, GPIO.OUT)
 GPIO.output(10,GPIO.LOW)
-
+aio = Client('AlliB','aio_EwSq27IPOG17GG6uxw5vXPAeWguD')
 #testing
 
 while True:
@@ -49,7 +49,7 @@ video:
 `import time`
 `import RPI.GPIO as GPIO`
 `from Adafruit_IO import *`
-
+aio = Client('AlliB','aio_EwSq27IPOG17GG6uxw5vXPAeWguD')
 `GPIO.setmode(GPIO:BOARD)`
 `GPIO.setwarning(GPIO:BOARD)`
 `GPIO.setup(5 ,GPIO.OUT)`
@@ -71,20 +71,42 @@ koðin:
 `import time`
 `import RPI.GPIO as GPIO`
 `from Adafruit_IO import *`
-
+aio = Client('AlliB','aio_EwSq27IPOG17GG6uxw5vXPAeWguD')
 `GPIO.setmode(GPIO:BOARD)`
 `GPIO.setwarning(GPIO:BOARD)`
-`GPIO.setup(5 ,GPIO.OUT)`
+`GPIO.setup(7 ,GPIO.OUT)`
 
 `while True:`
     
-    `if GPIO.input(17) == GIPO.HIGH :`
+    `if GPIO.input(7) == GIPO.HIGH :`
         aio.send("turn","ON")
         print("on")
-    `if GPIO.input(17) == GIPO.LOW :`
+    `if GPIO.input(7) == GIPO.LOW :`
         aio.send("turn","OFF")
         print("off")
     `time.sleep(1)`
 
 4)
+video:
+
+
+code:
+`import time`
+`import RPI.GPIO as GPIO`
+`from Adafruit_IO import *`
+aio = Client('AlliB','aio_EwSq27IPOG17GG6uxw5vXPAeWguD')
+
+`GPIO.setmode(GPIO:BOARD)`
+`GPIO.setwarning(GPIO:BOARD)`
+`GPIO.setup(7 ,GPIO.OUT)`
+
+pwn = GPIO.PWM(7)
+while True:
+   data = aio.recieve("slide")
+   print(data.value)
+   pwm.start(int(data.value))
+   time.sleep(1)
+
+
+5)
 
