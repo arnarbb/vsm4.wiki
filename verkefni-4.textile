@@ -100,7 +100,7 @@ aio = Client('AlliB','aio_EwSq27IPOG17GG6uxw5vXPAeWguD')
 `GPIO.setwarning(GPIO:BOARD)`
 `GPIO.setup(7 ,GPIO.OUT)`
 
-pwn = GPIO.PWM(7)
+pwn = GPIO.PWM(7,100)<-- mesta er hundrað og ég ákvað að það væri fínt
 while True:
    data = aio.recieve("slide")
    print(data.value)
