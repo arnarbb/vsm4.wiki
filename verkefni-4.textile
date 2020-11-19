@@ -67,6 +67,7 @@ aio = Client('AlliB','aio_EwSq27IPOG17GG6uxw5vXPAeWguD')
 
 eg var buin að teingja þannig að þetta sendir mér gmail alltaf þegar það bretist(senti mér svona 1000 gmail =-))
 video:
+https://www.youtube.com/watch?v=WYxH4jF1gnU
 
 koðin:
 `import time`
@@ -89,7 +90,7 @@ aio = Client('AlliB','aio_EwSq27IPOG17GG6uxw5vXPAeWguD')
 
 4)
 video:
-
+https://www.youtube.com/watch?v=YDP08oDOCoo
 
 code:
 `import time`
