@@ -110,4 +110,25 @@ while True:
 
 
 5)
+video:
+
+code:
+
+`import time`
+`import RPI.GPIO as GPIO`
+`from Adafruit_IO import *`
+aio = Client('AlliB','aio_EwSq27IPOG17GG6uxw5vXPAeWguD')
+
+import serial
+
+ser = serial.Serial('/dev/ttyUSB1', 9800)
+while True:
+if(ser.in_waiting > 0):
+line = ser.readline()
+line=line[:-2]
+print(line)
+aio.send("gouge", int(line))
+aio.send("grid", int(line))
+time.sleep(1)
+
 
